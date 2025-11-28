@@ -16,16 +16,13 @@ This example uses `localhost` as the release server.
 
 3. Build your app with:
 
-        node_modules/.bin/build --win --mac --x64 --ia32
+        node_modules/.bin/electron-builder  build  --mac  --arm64
 
 4. Copy the files in the `dist/` directory to your webserver.  Here's how to do it on a Linux system:
 
-        mkdir -p wwwroot
-        cp dist/*.json wwwroot/
-        cp dist/*.yml wwwroot/
-        cp dist/mac/*.zip wwwroot/
-        cp dist/mac/*.dmg wwwroot/
-        cp dist/*.exe wwwroot/
+```
+mkdir -p wwwroot && cp dist/*.yml wwwroot/ && cp ./dist/*.zip wwwroot/ && cp ./dist/*.dmg  wwwroot/
+```
 
 5. Serve `wwwroot` over HTTP:
 
