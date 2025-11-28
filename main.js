@@ -61,9 +61,10 @@ function createDefaultWindow() {
       contextIsolation: false
     }});
   win.webContents.openDevTools();
-  win.on('closed', () => {
-    win = null;
-  });
+  // win.on('closed', () => {
+  //   win = null;
+  // });
+
   win.loadURL(`file://${__dirname}/version.html#v${app.getVersion()}`);
   return win;
 }
@@ -91,9 +92,29 @@ app.on('ready', function() {
   Menu.setApplicationMenu(menu);
 
   createDefaultWindow();
+  
 });
 app.on('window-all-closed', () => {
   app.quit();
+});
+
+app.on('before-quit', async (event) => {
+  if (DB_CLOSED || QUITTING) return
+  event.preventDefault(); // Prevent default quit until cleanup is done
+  QUITTING = true
+  try{
+    win.webContents.postMessage("close-database", null);
+  } catch {
+    console.log('workerWindow closed before DB close call')
+  }
+  // Add timeout to force quit after 5 seconds
+  setTimeout(() => {
+    if (!DB_CLOSED) {
+      console.warn('Database closure timed out after 5 seconds, forcing quit...');
+      DB_CLOSED = true;
+      app.quit();
+    }
+  }, 5000);
 });
 
 //-------------------------------------------------------------------

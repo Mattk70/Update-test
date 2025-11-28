@@ -1,9 +1,9 @@
 {
   "name": "electron-updater-generic-example",
-  "version": "0.2.0",
+  "version": "0.6.0",
   "main": "main.js",
-  "description": "electron-updater generic example project",
-  "author": "Matt Haggard",
+  "description": "electron-updater example project",
+  "author": "Matt Kirkland",
   "scripts":{
     "start": "electron ."
   },
@@ -17,6 +17,16 @@
     "electron-updater": "^6.6.2"
   },
   "build": {
+    "files": [
+      "**/*",
+      "!dist*${/*}",
+      "!www*${/*}",
+      "!README.md",
+      "!package*.json",
+      "!.gitingnore",
+      "!**/*.*js.map",
+      "!**/*.*.md"
+    ],
     "publish": [
       {
         "provider": "generic",
