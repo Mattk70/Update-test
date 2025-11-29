@@ -92,7 +92,23 @@ app.on('ready', function() {
   Menu.setApplicationMenu(menu);
 
   createDefaultWindow();
-  
+
+    if (process.platform === 'darwin') {
+      app.dock.setIcon(__dirname + '/img/icon/icon.png');
+      app.dock.bounce();
+  } else {
+      // Quit when all windows are closed.
+      app.on('window-all-closed', () => {
+          app.quit()
+      })
+      const filePath = undefined;
+      if (filePath) {
+          mainWindow.webContents.once('did-finish-load', () => {
+              mainWindow.webContents.send('open-file', filePath);
+          });
+      }
+  }
+
 });
 app.on('window-all-closed', () => {
   app.quit();

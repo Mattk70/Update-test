@@ -1,6 +1,6 @@
 {
   "name": "electron-updater-generic-example",
-  "version": "0.6.0",
+  "version": "0.8.0",
   "main": "main.js",
   "description": "electron-updater example project",
   "author": "Matt Kirkland",
