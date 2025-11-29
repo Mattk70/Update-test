@@ -1,0 +1,11 @@
+version: 0.8.0
+files:
+  - url: electron-updater-generic-example-0.8.0-arm64-mac.zip
+    sha512: bZpi88tHSTeJG91vzWouAWvF1QkA1Z0+AVm/KWdS8GXiEPP+i+4xe8ah3w4ggLw42DF5QZEPZcn4iszPL3ZhNw==
+    size: 106309147
+  - url: electron-updater-generic-example-0.8.0-arm64.dmg
+    sha512: mGJQUvOWPMf36svdpisisx/kua9FPf8dcoA/q5NmqSBQA/3YR1nFlJFfEe7seUfGAhvufGWL7tG/SH/Q/4e7Xw==
+    size: 110392860
+path: electron-updater-generic-example-0.8.0-arm64-mac.zip
+sha512: bZpi88tHSTeJG91vzWouAWvF1QkA1Z0+AVm/KWdS8GXiEPP+i+4xe8ah3w4ggLw42DF5QZEPZcn4iszPL3ZhNw==
+releaseDate: '2025-11-29T09:43:15.909Z'
