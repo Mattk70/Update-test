@@ -87,6 +87,50 @@ autoUpdater.on('update-downloaded', (ev, info) => {
   sendStatusToWindow('Update downloaded; will install in 5 seconds');
 });
 
+let DEBUG;
+async function exitHandler(options, exitCode) {
+  if (options.cleanup) {
+    // clean up settings.json litter
+    const conf = app.getPath("userData");
+    fs.readdir(conf, (err, files) => {
+      if (err) {
+        console.error("Error reading folder:", err);
+        return;
+      }
+      files.forEach((file) => {
+        if (file.startsWith("settings.json.")) {
+          fs.unlink(path.join(conf, file), (err) => {
+            if (err) {
+              console.error("Error deleting file:", err);
+            } else {
+              DEBUG && console.log("Deleted file:", file);
+            }
+          });
+        }
+      });
+    });
+
+    // Disable debug mode here?
+  } else {
+    DEBUG && console.log("no clean");
+  }
+  if (exitCode || exitCode === 0) {
+    DEBUG && console.log(exitCode);
+  }
+  if (options.exit) {
+    process.exit();
+  }
+}
+//do something when app is closing
+process.on("exit", exitHandler.bind(undefined, { cleanup: true }));
+//catches ctrl+c event (but not in main process!)
+process.on("SIGINT", exitHandler.bind(undefined, { exit: true }));
+// catches "kill pid" (for example: nodemon restart)
+process.on("SIGUSR1", exitHandler.bind(undefined, { exit: true }));
+process.on("SIGUSR2", exitHandler.bind(undefined, { exit: true }));
+//catches uncaught exceptions
+process.on("uncaughtException", exitHandler.bind(undefined, { exit: true }));
+
 process.stdin.resume(); //so the program will not close instantly
 
 app.on('ready', function() {
@@ -96,7 +140,7 @@ app.on('ready', function() {
 
   createDefaultWindow();
 
-    if (process.platform === 'darwin') {
+  if (process.platform === 'darwin') {
       app.dock.setIcon(__dirname + '/img/icon/icon.png');
       app.dock.bounce();
   } else {
@@ -163,7 +207,7 @@ autoUpdater.on('update-downloaded', (ev, info) => {
   // You could call autoUpdater.quitAndInstall(); immediately
   setTimeout(function() {
     autoUpdater.quitAndInstall();  
-  }, 5000)
+  }, 3000)
 })
 
 app.on('ready', function()  {
