@@ -1,7 +1,7 @@
-const {app, BrowserWindow, Menu, protocol, ipcMain} = require('electron');
+const {app, BrowserWindow, Menu} = require('electron');
 const log = require('electron-log');
 const {autoUpdater} = require("electron-updater");
-
+const fs = require('node:fs');
 //-------------------------------------------------------------------
 // Logging
 //
@@ -11,6 +11,7 @@ const {autoUpdater} = require("electron-updater");
 // but it sure makes debugging easier :)
 //-------------------------------------------------------------------
 autoUpdater.logger = log;
+autoUpdater.allowPrerelease = true;
 autoUpdater.logger.transports.file.level = 'info';
 log.info('App starting...');
 
@@ -49,14 +50,14 @@ if (process.platform === 'darwin') {
 // for the app to show a window than to have to click "About" to see
 // that updates are working.
 //-------------------------------------------------------------------
-let win;
+let win, worker;
 
 function sendStatusToWindow(text) {
   log.info(text);
   win.webContents.send('message', text);
 }
 function createDefaultWindow() {
-  win = new BrowserWindow({webPreferences: {
+  const win = new BrowserWindow({webPreferences: {
       nodeIntegration: true,
       contextIsolation: false
     }});
@@ -87,7 +88,7 @@ autoUpdater.on('update-downloaded', (ev, info) => {
   sendStatusToWindow('Update downloaded; will install in 5 seconds');
 });
 
-let DEBUG;
+let DEBUG, DB_CLOSED, QUITTING;
 async function exitHandler(options, exitCode) {
   if (options.cleanup) {
     // clean up settings.json litter
@@ -138,7 +139,8 @@ app.on('ready', function() {
   const menu = Menu.buildFromTemplate(template);
   Menu.setApplicationMenu(menu);
 
-  createDefaultWindow();
+  win = createDefaultWindow();
+  worker = createDefaultWindow();
 
   if (process.platform === 'darwin') {
       app.dock.setIcon(__dirname + '/img/icon/icon.png');
