@@ -13,10 +13,10 @@ const fs = require('node:fs');
 autoUpdater.logger = log;
 autoUpdater.allowPrerelease = false;
 autoUpdater.logger.transports.file.level = 'info';
-// const arch = process.arch;
-// const channel = `latest-${arch}`;
-// log.info('channel:', channel)
-// autoUpdater.channel = channel;
+const arch = process.arch;
+const channel = `latest-${arch}`;
+log.info('channel:', channel)
+autoUpdater.channel = channel;
 log.info('App starting...');
 
 //-------------------------------------------------------------------
@@ -101,7 +101,6 @@ app.on('ready', function() {
   win = createDefaultWindow();
 
   if (process.platform === 'darwin') {
-      app.dock.setIcon(__dirname + '/img/icon/icon.png');
       app.dock.bounce();
   } else {
       // Quit when all windows are closed.
