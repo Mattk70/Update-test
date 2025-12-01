@@ -1,6 +1,6 @@
 {
   "name": "electron-updater-generic-example",
-  "version": "0.11.0",
+  "version": "0.14.0",
   "main": "main.js",
   "description": "electron-updater example project",
   "author": "Matt Kirkland",
@@ -38,10 +38,7 @@
     "appId": "com.github.iffy.electronupdatergenericexample",
     "mac": {
       "category": "your.app.category.type",
-      "target": [
-        "zip",
-        "dmg"
-      ]
+      "target": ["default"]
     },
     "nsis": {
       "perMachine": true
