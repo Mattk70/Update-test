@@ -13,6 +13,7 @@ const fs = require('node:fs');
 autoUpdater.logger = log;
 autoUpdater.allowPrerelease = true;
 autoUpdater.logger.transports.file.level = 'info';
+autoUpdater.channel = "latest-${arch}";
 log.info('App starting...');
 
 //-------------------------------------------------------------------
